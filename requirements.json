@@ -1,0 +1,697 @@
+{
+  "schema_version": 1,
+  "device": "OPWE242",
+  "stock_reference_build": "OPWE242_11_A.165",
+  "purpose": "Public path descriptor for future device integration analysis",
+  "complete_proprietary_files_list": false,
+  "paths_are_not_automatic_inclusion_or_distribution_permissions": true,
+  "scope_definitions": {
+    "stock_runtime": "Path referenced in stock runtime declarations; final necessity unverified",
+    "configuration_reference": "Configuration to analyze for target integration",
+    "observed_supporting_library": "Supporting library path observed in the graphics sample",
+    "stock_diagnostic_behavior": "Diagnostic or factory behavior reference; not automatically a ROM dependency"
+  },
+  "path_count": 84,
+  "requirements": [
+    {
+      "path": "/system/bin/debuggerd",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "binary",
+      "scope": "stock_diagnostic_behavior"
+    },
+    {
+      "path": "/system/bin/kill",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "binary",
+      "scope": "stock_diagnostic_behavior"
+    },
+    {
+      "path": "/system/bin/lshal",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "binary",
+      "scope": "stock_diagnostic_behavior"
+    },
+    {
+      "path": "/system/etc/init/hw/init.monaco.at.rc",
+      "groups": [
+        "vibration"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/system/etc/init/hw/init.rc",
+      "groups": [
+        "vibration"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/system/etc/init/hw/init.wlan.monaco.rc",
+      "groups": [
+        "vibration"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/system/etc/vintf/manifest.xml",
+      "groups": [
+        "shared"
+      ],
+      "kind": "vintf_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/bin/dump_bt_info.sh",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "script",
+      "scope": "stock_diagnostic_behavior"
+    },
+    {
+      "path": "/vendor/bin/dump_bt_stack.sh",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "script",
+      "scope": "stock_diagnostic_behavior"
+    },
+    {
+      "path": "/vendor/bin/dump_mcu_i2c.sh",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "script",
+      "scope": "stock_diagnostic_behavior"
+    },
+    {
+      "path": "/vendor/bin/dump_mcu_irq.sh",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "script",
+      "scope": "stock_diagnostic_behavior"
+    },
+    {
+      "path": "/vendor/bin/hw/android.hardware.sensors@1.0-service",
+      "groups": [
+        "sensors"
+      ],
+      "kind": "binary",
+      "scope": "stock_runtime"
+    },
+    {
+      "path": "/vendor/bin/hw/vendor-oplus-hardware-engsensor@1.0-service",
+      "groups": [
+        "sensors"
+      ],
+      "kind": "binary",
+      "scope": "stock_diagnostic_behavior"
+    },
+    {
+      "path": "/vendor/bin/hw/vendor.google_clockwork.healthservices@2-service",
+      "groups": [
+        "healthservices"
+      ],
+      "kind": "binary",
+      "scope": "stock_runtime"
+    },
+    {
+      "path": "/vendor/bin/hw/vendor.oplus.hardware.lmvibrator@1.0-service",
+      "groups": [
+        "vibration"
+      ],
+      "kind": "binary",
+      "scope": "stock_runtime"
+    },
+    {
+      "path": "/vendor/bin/hw/vendor.oplus.hardware.vibrator-service",
+      "groups": [
+        "vibration"
+      ],
+      "kind": "binary",
+      "scope": "stock_runtime"
+    },
+    {
+      "path": "/vendor/bin/hw/vendor.qti.hardware.display.allocator-service",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "binary",
+      "scope": "stock_runtime"
+    },
+    {
+      "path": "/vendor/bin/hw/vendor.qti.hardware.display.composer-service",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "binary",
+      "scope": "stock_runtime"
+    },
+    {
+      "path": "/vendor/bin/hw/vendor.qti.hardware.wristorientation@1.0-service",
+      "groups": [
+        "sensors"
+      ],
+      "kind": "binary",
+      "scope": "stock_runtime"
+    },
+    {
+      "path": "/vendor/bin/init.qti.display_boot.sh",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "script",
+      "scope": "stock_runtime"
+    },
+    {
+      "path": "/vendor/bin/logwrapper",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "binary",
+      "scope": "stock_diagnostic_behavior"
+    },
+    {
+      "path": "/vendor/bin/mcuupdater",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "binary",
+      "scope": "stock_runtime"
+    },
+    {
+      "path": "/vendor/bin/openocd",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "binary",
+      "scope": "stock_diagnostic_behavior"
+    },
+    {
+      "path": "/vendor/bin/oppo_mcu_diag",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "binary",
+      "scope": "stock_diagnostic_behavior"
+    },
+    {
+      "path": "/vendor/bin/prepare_mcudump_dir.sh",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "script",
+      "scope": "stock_diagnostic_behavior"
+    },
+    {
+      "path": "/vendor/bin/qdcmss",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "binary",
+      "scope": "stock_runtime"
+    },
+    {
+      "path": "/vendor/bin/run_mcu_atcmd.sh",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "script",
+      "scope": "stock_diagnostic_behavior"
+    },
+    {
+      "path": "/vendor/bin/switch_mcu_jtag.sh",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "script",
+      "scope": "stock_diagnostic_behavior"
+    },
+    {
+      "path": "/vendor/etc/fstab.qcom",
+      "groups": [
+        "shared"
+      ],
+      "kind": "fstab_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/init/android.hardware.sensors-service-multihal.rc",
+      "groups": [
+        "sensors"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/init/android.hardware.sensors@1.0-service.rc",
+      "groups": [
+        "sensors"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/init/hw/init.qcom.rc",
+      "groups": [
+        "sensors"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/init/hw/init.target.rc",
+      "groups": [
+        "sensors"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/init/init.framework_vendor.rc",
+      "groups": [
+        "mcu",
+        "sensors",
+        "graphics"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/init/init.mcuupdater.rc",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/init/init.openocd.rc",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/init/init.oplus.hal.rc",
+      "groups": [
+        "mcu",
+        "sensors",
+        "graphics"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/init/init.qti.display_boot.rc",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/init/oppo_mcu_diag.rc",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/init/qdcmss.rc",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/init/vendor-oplus-hardware-engsensor@1.0-service.rc",
+      "groups": [
+        "sensors"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/init/vendor.google_clockwork.healthservices@2-service.rc",
+      "groups": [
+        "healthservices"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/init/vendor.oplus.hardware.lmvibrator@1.0-service.rc",
+      "groups": [
+        "vibration"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/init/vendor.qti.hardware.display.allocator-service.rc",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/init/vendor.qti.hardware.display.composer-service.rc",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/init/vendor.qti.hardware.wristorientation@1.0-service.rc",
+      "groups": [
+        "sensors"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/init/vibrator-default.rc",
+      "groups": [
+        "vibration"
+      ],
+      "kind": "init_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/openocd.cfg",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "auxiliary_configuration",
+      "scope": "stock_diagnostic_behavior"
+    },
+    {
+      "path": "/vendor/etc/selinux/plat_pub_versioned.cil",
+      "groups": [
+        "shared"
+      ],
+      "kind": "selinux_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/selinux/plat_sepolicy_vers.txt",
+      "groups": [
+        "shared"
+      ],
+      "kind": "selinux_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/selinux/precompiled_sepolicy",
+      "groups": [
+        "shared"
+      ],
+      "kind": "selinux_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/selinux/precompiled_sepolicy.plat_sepolicy_and_mapping.sha256",
+      "groups": [
+        "shared"
+      ],
+      "kind": "selinux_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/selinux/precompiled_sepolicy.product_sepolicy_and_mapping.sha256",
+      "groups": [
+        "shared"
+      ],
+      "kind": "selinux_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/selinux/precompiled_sepolicy.system_ext_sepolicy_and_mapping.sha256",
+      "groups": [
+        "shared"
+      ],
+      "kind": "selinux_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/selinux/selinux_denial_metadata",
+      "groups": [
+        "shared"
+      ],
+      "kind": "selinux_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/selinux/vendor_file_contexts",
+      "groups": [
+        "shared"
+      ],
+      "kind": "selinux_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/selinux/vendor_hwservice_contexts",
+      "groups": [
+        "shared"
+      ],
+      "kind": "selinux_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/selinux/vendor_mac_permissions.xml",
+      "groups": [
+        "shared"
+      ],
+      "kind": "selinux_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/selinux/vendor_property_contexts",
+      "groups": [
+        "shared"
+      ],
+      "kind": "selinux_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/selinux/vendor_seapp_contexts",
+      "groups": [
+        "shared"
+      ],
+      "kind": "selinux_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/selinux/vendor_sepolicy.cil",
+      "groups": [
+        "shared"
+      ],
+      "kind": "selinux_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/selinux/vendor_service_contexts",
+      "groups": [
+        "shared"
+      ],
+      "kind": "selinux_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/selinux/vndservice_contexts",
+      "groups": [
+        "shared"
+      ],
+      "kind": "selinux_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/vintf/compatibility_matrix.xml",
+      "groups": [
+        "shared"
+      ],
+      "kind": "vintf_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/vintf/manifest/android.hardware.graphics.mapper-impl-qti-display.xml",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "vintf_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/vintf/manifest/android.hardware.sensors-multihal.xml",
+      "groups": [
+        "sensors"
+      ],
+      "kind": "vintf_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/vintf/manifest/android.hardware.vibrator.xml",
+      "groups": [
+        "vibration"
+      ],
+      "kind": "vintf_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/vintf/manifest/manifest_engsensor.xml",
+      "groups": [
+        "sensors"
+      ],
+      "kind": "vintf_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/vintf/manifest/manifest_oplus_lmvibrator.xml",
+      "groups": [
+        "vibration"
+      ],
+      "kind": "vintf_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/vintf/manifest/manifest_vendor.google_google.healthservices@2.xml",
+      "groups": [
+        "healthservices"
+      ],
+      "kind": "vintf_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/vintf/manifest/vendor.qti.hardware.aonfwloader@1.0-service.xml",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "vintf_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/vintf/manifest/vendor.qti.hardware.aonutility@1.0-service.xml",
+      "groups": [
+        "mcu"
+      ],
+      "kind": "vintf_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/vintf/manifest/vendor.qti.hardware.display.allocator-service.xml",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "vintf_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service-low-ram.xml",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "vintf_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/vintf/manifest/vendor.qti.hardware.displayoffload@2.0-service.xml",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "vintf_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/vintf/manifest/vendor.qti.hardware.wristorientation@1.0-service.xml",
+      "groups": [
+        "sensors"
+      ],
+      "kind": "vintf_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/etc/vintf/manifest_monaco.xml",
+      "groups": [
+        "shared",
+        "sensors"
+      ],
+      "kind": "vintf_configuration",
+      "scope": "configuration_reference"
+    },
+    {
+      "path": "/vendor/lib/egl/eglSubDriverAndroid.so",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "observed_stock_graphics_library",
+      "scope": "observed_supporting_library"
+    },
+    {
+      "path": "/vendor/lib/egl/libEGL_adreno.so",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "observed_stock_graphics_library",
+      "scope": "observed_supporting_library"
+    },
+    {
+      "path": "/vendor/lib/egl/libGLESv1_CM_adreno.so",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "observed_stock_graphics_library",
+      "scope": "observed_supporting_library"
+    },
+    {
+      "path": "/vendor/lib/egl/libGLESv2_adreno.so",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "observed_stock_graphics_library",
+      "scope": "observed_supporting_library"
+    },
+    {
+      "path": "/vendor/lib/egl/libVkLayer_ADRENO_qprofiler.so",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "observed_stock_graphics_library",
+      "scope": "observed_supporting_library"
+    },
+    {
+      "path": "/vendor/lib/egl/libq3dtools_adreno.so",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "observed_stock_graphics_library",
+      "scope": "observed_supporting_library"
+    },
+    {
+      "path": "/vendor/lib/egl/libq3dtools_esx.so",
+      "groups": [
+        "graphics"
+      ],
+      "kind": "observed_stock_graphics_library",
+      "scope": "observed_supporting_library"
+    }
+  ],
+  "contains_blobs": false,
+  "contains_acquisition_status_or_private_evidence": false,
+  "build_or_repacking_verified": false
+}
