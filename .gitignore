@@ -52,3 +52,7 @@
 *.pem
 *.p12
 *.pfx
+__pycache__/
+*.pyc
+/inspect-check-*/
+local-report.json

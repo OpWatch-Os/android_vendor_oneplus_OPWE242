@@ -24,6 +24,12 @@ ABI, dependencies, namespace, SELinux and VINTF behavior before integrating
 anything. The published A.123 kernel source, older A.128 OTA and A.165 device
 observations must not be treated as an interchangeable firmware set.
 
+The offline [inventory tool](docs/inspection.md) reads only the public listed
+paths in a stable local tree, records SHA-256 and ELF header architecture and
+skips detected symlinks/reparse points. It never executes the files or accesses
+a device/network. Its report is useful evidence without proving runtime
+compatibility or reconstructing a flashable image.
+
 No extraction or repacking scripts, proprietary makefiles, AVB keys, images,
 MCU firmware, APK, ELF, OTA packages or binary release are included. No build,
 repacked image, root, flash or hardware support is claimed. Filename ignore
