@@ -1,0 +1,92 @@
+service openocd /vendor/bin/logwrapper /vendor/bin/openocd  -f  /vendor/etc/openocd.cfg
+    seclabel u:r:openocd:s0
+    class core
+    user root
+    group root system media_rw
+    disabled
+    oneshot
+
+on property:debug.openocd=start
+   start openocd
+
+on property:debug.openocd=stop
+   stop openocd
+
+service dump_mcu_irq /vendor/bin/dump_mcu_irq.sh
+    class core
+    user root
+    group root system media_rw
+    disabled
+    oneshot
+
+on property:debug.dump_mcu_irq=start
+   start dump_mcu_irq
+
+service dump_mcu /vendor/bin/logwrapper /vendor/bin/dump_mcu_i2c.sh
+    seclabel u:r:dump_mcu_i2c:s0
+    class core
+    user root
+    group root system media_rw
+    disabled
+    oneshot
+
+on property:debug.dump_mcu=start
+   start dump_mcu
+
+service switch_mcu_jtag /vendor/bin/logwrapper /vendor/bin/switch_mcu_jtag.sh
+    seclabel u:r:switch_mcu_jtag:s0
+    class core
+    user root
+    group root system media_rw
+    disabled
+    oneshot
+
+on property:debug.switch_mcu_jtag=start
+   start switch_mcu_jtag
+
+service run_mcu_atcmd /vendor/bin/logwrapper /vendor/bin/run_mcu_atcmd.sh
+    seclabel u:r:run_mcu_atcmd:s0
+    class core
+    user root
+    group root system media_rw
+    disabled
+    oneshot
+
+on property:debug.run_mcu_atcmd=start
+   start run_mcu_atcmd
+
+service dump_bt_info /vendor/bin/dump_bt_info.sh
+    class core
+    user root
+    group root system media_rw
+    disabled
+    oneshot
+
+on property:debug.dump_bt_info=start
+   start dump_bt_info
+
+service prepare_mcudump_dir /vendor/bin/prepare_mcudump_dir.sh
+    class core
+    user root
+    group root system media_rw
+    oneshot
+
+on property:debug.dump_bt_stack=start
+   start dump_bt_stack
+
+service dump_bt_stack /vendor/bin/dump_bt_stack.sh
+    class core
+    user root
+    group root system media_rw
+    disabled
+    oneshot
+
+on property:vendor.oplus.debug.trace_java=start
+    exec u:r:su:s0 root root -- /system/bin/kill -3 ${vendor.oplus.debug.trace_java_pid}
+
+on property:vendor.oplus.debug.trace_native=start
+    exec u:r:su:s0 root root -- /vendor/bin/logwrapper /system/bin/debuggerd -b ${vendor.oplus.debug.trace_native_pid}
+
+on property:vendor.oplus.debug.dump_bt_hal=start
+    exec u:r:su:s0 root root -- /vendor/bin/logwrapper /system/bin/lshal debug android.hardware.bluetooth@1.0::IBluetoothHci/default
+

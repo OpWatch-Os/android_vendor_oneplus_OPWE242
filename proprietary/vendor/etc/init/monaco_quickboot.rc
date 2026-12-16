@@ -1,0 +1,26 @@
+on property:vendor.keymaster.quickboot=true
+    stop vendor.keymaster-4-1
+    start vendor.keymaster-4-1
+    stop keystore2
+    start keystore2
+
+on property:vendor.keymint.quickboot=true
+    stop vendor.keymint-qti
+    start vendor.keymint-qti
+    stop vendor.keymint-strongbox
+    start vendor.keymint-strongbox
+    stop keystore2
+    start keystore2
+
+on property:vendor.gatekeeper.quickboot=true
+    stop gatekeeper-1-0
+    start gatekeeper-1-0
+    stop gatekeeperd
+    start gatekeeperd
+
+on property:vendor.secure_element.quickboot=true
+    stop qti_esepowermanager_service_1_1
+    start qti_esepowermanager_service_1_1
+    stop secureelement-hal_1_2
+    start secureelement-hal_1_2
+

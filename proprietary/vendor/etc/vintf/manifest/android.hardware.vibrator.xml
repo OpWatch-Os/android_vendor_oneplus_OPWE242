@@ -1,0 +1,16 @@
+<!--
+    Input:
+        out/soong/.intermediates/hardware/interfaces/vibrator/aidl/default/android.hardware.vibrator.xml/android_arm_armv8-a_cortex-a73/android.hardware.vibrator.xml
+-->
+<manifest version="9.0" type="device">
+    <hal format="aidl">
+        <name>android.hardware.vibrator</name>
+        <version>3</version>
+        <fqname>IVibrator/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.vibrator</name>
+        <version>3</version>
+        <fqname>IVibratorManager/default</fqname>
+    </hal>
+</manifest>

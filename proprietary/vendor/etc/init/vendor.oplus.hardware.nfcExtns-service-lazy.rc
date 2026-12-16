@@ -1,0 +1,7 @@
+service nfcExtnsService /vendor/bin/hw/vendor.oplus.hardware.nfcExtns-service-lazy
+    interface aidl vendor.oplus.hardware.nfcExtns.INfcExtns/default
+    oneshot
+    disabled
+    class hal
+    user nfc
+    group nfc system

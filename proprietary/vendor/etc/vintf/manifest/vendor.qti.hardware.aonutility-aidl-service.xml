@@ -1,0 +1,10 @@
+<!--
+    Input:
+        vendor/qcom/proprietary/monaco/wear-halimpl/libaonutility/aidl/default/vendor.qti.hardware.aonutility-aidl-service.xml
+-->
+<manifest version="9.0" type="device">
+    <hal format="aidl">
+        <name>vendor.qti.hardware.aonutility</name>
+        <fqname>IAONUtility/default</fqname>
+    </hal>
+</manifest>

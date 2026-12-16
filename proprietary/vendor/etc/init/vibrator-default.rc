@@ -1,0 +1,7 @@
+service vendor.oplus.vibrator-default /vendor/bin/hw/vendor.oplus.hardware.vibrator-service
+    class hal
+    user system
+    group system
+
+on early-boot
+chown system root /dev/haptic

@@ -1,0 +1,10 @@
+<!--
+    Input:
+        vendor/oppo_wear/apps/OppoEngineerMode/hardware/engineer/1.0/manifest_engineer.xml
+-->
+<manifest version="9.0" type="device">
+    <hal format="aidl">
+        <name>vendor.oplus.hardware.engineer</name>
+        <fqname>IEngineer/default</fqname>
+    </hal>
+</manifest>

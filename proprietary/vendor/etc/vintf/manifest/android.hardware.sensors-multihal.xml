@@ -1,0 +1,5 @@
+<!--
+    Input:
+        hardware/interfaces/sensors/aidl/multihal/android.hardware.sensors-multihal.xml
+-->
+<manifest version="9.0" type="device"/>

@@ -1,0 +1,6 @@
+service oplus.transfer-1-0 /vendor/bin/hw/vendor-oplus-hardware-transfer-V1-service
+    interface aidl vendor.oplus.hardware.transfer.ITransfer/ATMWiFiAidlServer
+    class main
+    user system
+    group system
+    disabled

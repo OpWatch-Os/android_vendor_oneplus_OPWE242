@@ -1,0 +1,7 @@
+service oplus.engcommand-1-0 /vendor/bin/hw/vendor-oplus-hardware-engcommand-V1-service
+    class main
+    user root
+    group root
+    interface aidl vendor.oplus.hardware.engcommand.IEngCommand/default
+    oneshot
+    disabled

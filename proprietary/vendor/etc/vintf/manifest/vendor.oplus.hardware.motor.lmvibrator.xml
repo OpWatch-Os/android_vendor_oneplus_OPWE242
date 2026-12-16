@@ -1,0 +1,10 @@
+<!--
+    Input:
+        vendor/oppo_wear/frameworks/interfaces/vibrator-hal/lmvibrator/aidl/default/vendor.oplus.hardware.motor.lmvibrator.xml
+-->
+<manifest version="9.0" type="device">
+    <hal format="aidl">
+        <name>vendor.oplus.hardware.motor.lmvibrator</name>
+        <fqname>ILinearMotorVibrator/default</fqname>
+    </hal>
+</manifest>

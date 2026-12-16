@@ -1,0 +1,10 @@
+<!--
+    Input:
+        vendor/oppo/common/nfc/hardware/aidl/impl/xml/manifest_oplus_nfcExtns.xml
+-->
+<manifest version="9.0" type="device">
+    <hal format="aidl">
+        <name>vendor.oplus.hardware.nfcExtns</name>
+        <fqname>INfcExtns/default</fqname>
+    </hal>
+</manifest>

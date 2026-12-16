@@ -1,0 +1,11 @@
+<!--
+    Input:
+        vendor/oppo/common/gps-hidl/airoha/hardware/interfaces/gnss/1.0/default/manifest_oplus_gps.xml
+-->
+<manifest version="9.0" type="device">
+    <hal format="aidl">
+        <name>android.hardware.gnss</name>
+        <version>6</version>
+        <fqname>IGnss/default</fqname>
+    </hal>
+</manifest>

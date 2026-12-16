@@ -1,0 +1,11 @@
+#
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# All Rights Reserved.
+# Confidential and Proprietary - Qualcomm Technologies, Inc.
+#
+
+service aonutility-hal-aidl /vendor/bin/hw/vendor.qti.hardware.aonutility-aidl-service
+    class hal
+    user system
+    group system wakelock
+    capabilities BLOCK_SUSPEND

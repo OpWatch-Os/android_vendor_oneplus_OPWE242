@@ -1,0 +1,41 @@
+service wifi_hal_service vendor/bin/hw/vendor.oplus.hardware.wifi-service
+    class hal
+    user root
+    group wifi system readproc root
+    interface aidl vendor.oplus.hardware.wifi::IOplusWifiService/default
+
+on early-boot
+    exec u:r:hal_oplus_wifi_default:s0 -- /vendor/bin/init.bes.early_boot.sh
+
+service oplus_wlog_client /vendor/bin/oplus_wlan_log_client
+    class hal
+    user root
+    group wifi system vendor_qti_diag net_admin
+    capabilities NET_ADMIN NET_RAW SYS_MODULE
+    disabled
+    oneshot
+
+
+on property:vendor.oplus.wifi.fw_log.on=1
+    mkdir /data/vendor/wifi/logs 0777 root system
+    write /sys/class/rwnx_dev/rwnx/fw_log_type "fw_ipc_upload open"
+    start oplus_wlog_client
+
+on property:vendor.oplus.wifi.fw_log.on=0
+    write /sys/class/rwnx_dev/rwnx/fw_log_type "fw_ipc_upload close"
+    stop oplus_wlog_client
+
+on property:persist.sys.collectlog.tcpdump=true
+    write /sys/class/rwnx_dev/rwnx/fw_log_type "tp_dbg"
+
+on property:persist.sys.collectlog.tcpdump=false
+    write /sys/class/rwnx_dev/rwnx/fw_log_type "tp_info"
+
+on property:debug.oplus.wifi.fw_log.on=*
+    setprop vendor.oplus.wifi.fw_log.on ${debug.oplus.wifi.fw_log.on}
+
+on property:sys.oppo.production.login.mode=*
+    setprop vendor.oplus.wifi.factory_mode ${sys.oppo.production.login.mode}
+
+on property:ro.vendor.oplus.regionmark=*
+    exec u:r:hal_oplus_wifi_default:s0 -- /vendor/bin/init.bes.ccode.sh

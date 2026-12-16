@@ -1,0 +1,12 @@
+on boot
+    setprop vendor.sensors.dynamic_sensor_op_timeout_ms 1600
+
+service vendor.sensors-default /vendor/bin/hw/android.hardware.sensors-service.example
+    class hal
+    user system
+    group system
+    rlimit rtprio 10 10
+
+on post-fs-data
+    chmod 0777 /dev/std_sns
+    chown system /dev/std_sns

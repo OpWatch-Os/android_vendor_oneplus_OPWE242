@@ -1,0 +1,11 @@
+#
+#Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+#All Rights Reserved.
+#Confidential and Proprietary - Qualcomm Technologies, Inc.
+#
+
+service aonfwloader-hal-aidl /vendor/bin/hw/vendor.qti.hardware.aonfwloader-aidl-service
+    class hal
+    user system
+    group system wakelock net_bt
+    capabilities BLOCK_SUSPEND

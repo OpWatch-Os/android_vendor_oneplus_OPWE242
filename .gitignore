@@ -1,9 +1,4 @@
-# This repository holds public descriptors only; no local vendor files.
-/proprietary/
-/vendor-blobs/
-/stock-blobs/
-/firmware/
-/images/
+# Keep images, archives, caches and sensitive/device-unique files out of Git
 /downloads/
 /out/
 /dist/
@@ -15,20 +10,7 @@
 /.codex/
 /.agents/
 *.img
-*.bin
-*.elf
-*.ko
-*.dtb
-*.dtbo
-*.apk
-*.apex
-*.jar
-*.dex
-*.so
-*.o
-*.a
 *.ofp
-*.mbn
 *.zip
 *.gz
 *.tar

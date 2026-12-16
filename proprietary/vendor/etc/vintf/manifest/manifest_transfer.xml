@@ -1,0 +1,10 @@
+<!--
+    Input:
+        vendor/oppo_wear/apps/OppoEngineerMode/hardware/transfer/1.0/manifest_transfer.xml
+-->
+<manifest version="9.0" type="device">
+    <hal format="aidl">
+        <name>vendor.oplus.hardware.transfer</name>
+        <fqname>ITransfer/ATMWiFiAidlServer</fqname>
+    </hal>
+</manifest>

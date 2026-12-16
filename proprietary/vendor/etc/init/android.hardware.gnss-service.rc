@@ -1,0 +1,13 @@
+service vendor.gnss-1-0 /vendor/bin/hw/android.hardware.gnss-service
+    class hal
+    user gps
+    #disabled
+    group system gps radio
+    interface aidl android.hardware.gnss::IGnss/default
+
+on post-fs-data
+    #mkdir /data/oppo_log/gps 0770 gps system
+    #chmod 0770 /data/airoha
+    chmod 0664 /dev/gps_data
+    #chmod 0777 /dev/std_sns
+    chown gps /dev/gps_data

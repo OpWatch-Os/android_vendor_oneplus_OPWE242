@@ -1,0 +1,11 @@
+<!--
+    Input:
+        device/google/clockwork/interfaces/healthservices/oppo_whs/aidl/3/manifest_vendor.google_google.healthservices@3.xml
+-->
+<manifest version="9.0" type="device">
+    <hal format="aidl">
+        <name>vendor.google_clockwork.healthservices</name>
+        <version>3</version>
+        <fqname>IHealthServices/default</fqname>
+    </hal>
+</manifest>
