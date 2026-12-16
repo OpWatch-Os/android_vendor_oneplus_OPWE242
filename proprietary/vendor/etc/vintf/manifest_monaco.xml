@@ -40,7 +40,4 @@
         <transport>hwbinder</transport>
         <fqname>@1.0::IQccvndhal/qccvndhal</fqname>
     </hal>
-    <sepolicy>
-        <version>202504</version>
-    </sepolicy>
 </manifest>
