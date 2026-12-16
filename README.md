@@ -1,40 +1,28 @@
-# OPWE242 public vendor requirements
+# OnePlus Watch 3 43 mm (`OPWE242`) — Hybrid Vendor Tree
 
-This repository contains a **public path descriptor**, not proprietary vendor
-files. It supports research for the OnePlus Watch 3 43 mm (OPWE242) and the
-experimental Android 17 / Wear OS 7 device scaffold.
+Hybrid proprietary vendor tree for the experimental **OpWatch-Os Android 17 / ARM32 (`armeabi-v7a`, `zygote32`)** bringup on **OnePlus Watch 3 43 mm (`OPWE242`, Qualcomm `monaco` / SW5100)**.
 
-`requirements.json` lists 84 paths observed in stock A.165 declarations and
-the supporting graphics library sample. It groups candidates for MCU,
-sensors, Health Services, graphics and vibration. It preserves the distinction
-between runtime paths, configuration references, observed supporting
-libraries and diagnostic behavior. Diagnostic entries do not automatically
-belong in a custom ROM or authorize running factory commands.
+## Contents
 
-The list contains no acquisition status, host paths, serials, networks,
-credentials, source log lines or copied stock file contents. It is a starting
-inventory rather than a complete proprietary-files list. A path being listed
-does not prove its ABI, availability, redistribution rights, reachability or
-necessity in the final product.
+- **`OPWE242-vendor.mk`** — 796 `PRODUCT_COPY_FILES` rules deduplicated against AOSP 17 Soong-built vendor targets; automatically inherited by `device/oneplus/OPWE242/device.mk`.
+- **`proprietary/vendor/`** (~198 MiB, 1,315 files):
+  - **Qualcomm `monaco` SoC & AIDL HAL base (from OnePlus Watch 4 `OPWWE261_11_A.115`, Android 16 / SDK 36 / `202504`):**
+    - `lib/` — 32-bit `ELF32` Adreno EGL/GLES (`lib/egl/`), Vulkan (`lib/hw/vulkan.adreno.so`), `mapper.qti.so`, and QTI display/audio/BT/Wi-Fi/NFC/KeyMint/sensor/power HAL libraries.
+    - `bin/hw/` & `bin/` — 37 Android 16 `monaco` AIDL HAL services and vendor daemons.
+    - `etc/vintf/` — `manifest_monaco.xml` (`version="9.0"`, `target-level="202504"`) and HAL fragment manifests (registered via `DEVICE_MANIFEST_FILE` in `device/oneplus/OPWE242/BoardConfig.mk`).
+    - `etc/init/` & `etc/seccomp_policy/` — QTI HAL service definitions and seccomp policies.
+  - **Board-specific overrides (from OnePlus Watch 3 43 mm `OPWE242_11_A.165`):**
+    - `etc/fstab.qcom` — OPWE242 non-A/B partition layout.
+    - `etc/sensors/`, `etc/acdbdata/`, `etc/mixer_paths*`, `etc/audio_policy*` — OPWE242 sensor and audio configs.
+    - `etc/init/hw/init.qcom.rc`, `init.target.rc`, `init.oplus.hal.rc`, `init.mcuupdater.rc`.
+- **`docs/hybrid-vendor-layout.md`** — detailed breakdown of the hybrid layout and exclusions.
+- **`requirements.json` & `tools/inspect_vendor_tree.py`** — public inventory descriptor and offline ELF/hash inspection tool.
 
-Any future private extraction must use stock material for the exact device
-and build being analyzed. Keep extracted images and blobs outside this public
-repository. Independently establish licensing, filesystem metadata, integrity,
-ABI, dependencies, namespace, SELinux and VINTF behavior before integrating
-anything. The published A.123 kernel source, older A.128 OTA and A.165 device
-observations must not be treated as an interchangeable firmware set.
+## Excluded from this repository
 
-The offline [inventory tool](docs/inspection.md) reads only the public listed
-paths in a stable local tree, records SHA-256 and ELF header architecture and
-skips detected symlinks/reparse points. It never executes the files or accesses
-a device/network. Its report is useful evidence without proving runtime
-compatibility or reconstructing a flashable image.
+- Raw partition images (`*.img`), Watch 4 RTOS `vendor/firmware/` blobs (~726 MiB), precompiled SELinux policies, `build.prop`, and device-unique data/serials.
 
-No extraction or repacking scripts, proprietary makefiles, AVB keys, images,
-MCU firmware, APK, ELF, OTA packages or binary release are included. No build,
-repacked image, root, flash or hardware support is claimed. Filename ignore
-rules reduce accidental additions; use an explicit allowlist and inspect each
-commit before publication.
+## Notes
 
-Original descriptor and documentation are licensed under Apache-2.0. This
-license grants no license to the external stock software named by the paths.
+- All observed `monaco` userspace graphics/HAL binaries on both Watch 3 (`A.165`, Android 14) and Watch 4 (`A.115`, Android 16) are **32-bit `ELF32` ARM** (`armeabi-v7a`, `zygote32`).
+- This is an experimental bringup vendor tree validated against the AOSP 17 Soong/Kati build graph (`opwatch_OPWE242-aosp_current-userdebug`); hardware boot and kernel 6.6 / 5.15 KGSL compatibility are not yet verified.
