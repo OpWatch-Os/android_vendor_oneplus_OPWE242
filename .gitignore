@@ -38,3 +38,6 @@ __pycache__/
 *.pyc
 /inspect-check-*/
 local-report.json
+
+!prebuilt-kernel/dtb.img
+!prebuilt-kernel/dtbo.img
