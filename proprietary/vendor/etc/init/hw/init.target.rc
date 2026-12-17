@@ -94,8 +94,7 @@ on post-fs
     setrlimit 8 67108864 67108864
 
 on late-fs
-    wait_for_prop hwservicemanager.ready true
-    exec_start wait_for_keymaster
+    # AOSP 17 disables HIDL hwservicemanager (hwservicemanager.disabled=true); do not deadlock on .ready
     mount_all /vendor/etc/fstab.qcom --late
 
 on post-fs-data
