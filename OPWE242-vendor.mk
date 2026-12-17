@@ -852,7 +852,6 @@ PRODUCT_PACKAGES += \
     libandroid_runtime_lazy.vendor \
     libaudio_aidl_conversion_common_ndk \
     libaudioroute.vendor \
-    libaudioserviceexampleimpl \
     libbluetooth_audio_session_aidl.vendor \
     libcodec2_aidl.vendor \
     libcodec2_hidl_plugin \
