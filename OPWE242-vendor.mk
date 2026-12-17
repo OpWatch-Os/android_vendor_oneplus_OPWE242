@@ -803,3 +803,69 @@ PRODUCT_COPY_FILES += \
     vendor/oneplus/OPWE242/proprietary/vendor/lib/vendor.qti.memory.pasrmanager-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.qti.memory.pasrmanager-V1-ndk.so \
     vendor/oneplus/OPWE242/proprietary/vendor/lib/vendor.qti.power.pasrmanager@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.qti.power.pasrmanager@1.0.so \
     vendor/oneplus/OPWE242/proprietary/vendor/lib/vendor.qti.qspmhal-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib/vendor.qti.qspmhal-V1-ndk.so
+
+# Transitive NDK/AIDL/HIDL vendor libs required by monaco HAL services
+PRODUCT_COPY_FILES +=
+
+# AOSP-built vendor NDK/AIDL/HIDL shared libraries required by monaco HALs
+PRODUCT_PACKAGES += \
+    android.frameworks.location.altitude-V2-ndk.vendor \
+    android.hardware.audio.common-V2-ndk.vendor \
+    android.hardware.audio.common-V4-ndk.vendor \
+    android.hardware.audio.common@5.0.vendor \
+    android.hardware.audio.core-V3-ndk.vendor \
+    android.hardware.audio.core.sounddose-V1-ndk.vendor \
+    android.hardware.audio.core.sounddose-V3-ndk.vendor \
+    android.hardware.audio.effect-V3-ndk.vendor \
+    android.hardware.bluetooth-V1-ndk.vendor \
+    android.hardware.bluetooth.audio-V3-ndk.vendor \
+    android.hardware.bluetooth.audio-V5-ndk.vendor \
+    android.hardware.bluetooth.audio-impl \
+    android.hardware.bluetooth.audio@2.0.vendor \
+    android.hardware.bluetooth.audio@2.1.vendor \
+    android.hardware.gnss-V4-ndk.vendor \
+    android.hardware.graphics.common-V5-ndk.vendor \
+    android.hardware.graphics.common-V6-ndk.vendor \
+    android.hardware.graphics.composer3-V2-ndk.vendor \
+    android.hardware.graphics.composer3-V3-ndk.vendor \
+    android.hardware.health-V1-ndk.vendor \
+    android.hardware.health-V4-ndk.vendor \
+    android.hardware.media.c2-V1-ndk.vendor \
+    android.hardware.power-V5-ndk.vendor \
+    android.hardware.radio-V3-ndk.vendor \
+    android.hardware.radio.data-V3-ndk.vendor \
+    android.hardware.radio.network-V3-ndk.vendor \
+    android.hardware.security.keymint-V3-ndk.vendor \
+    android.hardware.soundtrigger3-V1-ndk.vendor \
+    android.hardware.tetheroffload-V1-ndk.vendor \
+    android.hardware.thermal-V1-ndk.vendor \
+    android.hardware.usb-V1-ndk.vendor \
+    android.hardware.usb.gadget-V1-ndk.vendor \
+    android.hardware.usb.gadget@1.1.vendor \
+    android.hardware.vibrator-V2-ndk.vendor \
+    android.hardware.wifi.common-V1-ndk.vendor \
+    android.hardware.wifi.hostapd-V2-ndk.vendor \
+    android.hardware.wifi.supplicant-V3-ndk.vendor \
+    android.media.audio.common.types-V2-ndk.vendor \
+    android.media.audio.common.types-V4-ndk.vendor \
+    android.media.audio.eraser.types-V1-ndk.vendor \
+    android.media.soundtrigger.types-V1-ndk.vendor \
+    libalsautilsv2.vendor \
+    libandroid_runtime_lazy.vendor \
+    libaudio_aidl_conversion_common_ndk \
+    libaudioroute.vendor \
+    libaudioserviceexampleimpl \
+    libbluetooth_audio_session_aidl.vendor \
+    libcodec2_aidl.vendor \
+    libcodec2_hidl_plugin \
+    libcurl.vendor \
+    libdrm.vendor \
+    libflatbuffers-cpp.vendor \
+    libhidltransport.vendor \
+    libmediautils_vendor.vendor \
+    libnbaio_mono \
+    libnetfilter_conntrack \
+    libnfnetlink \
+    libtinyalsav2.vendor \
+    libtinycompress \
+    libwpa_client
